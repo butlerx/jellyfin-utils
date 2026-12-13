@@ -27,8 +27,10 @@ jobs:
     steps:
       - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
         id: release
+        # A PR opened with GITHUB_TOKEN starts no workflows, so CI would never
+        # run on the release PR. A PAT's PR triggers CI like anyone else's.
         with:
-          token: ${{ github.token }}
+          token: ${{ secrets.AUTOMERGE_TOKEN }}
 
   # release-please bumps pyproject.toml but can't update uv.lock, so the lock's
   # own-package version would drift and the uv-lock hook would fail the release PR.
